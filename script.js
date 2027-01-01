@@ -36,12 +36,20 @@
     $(selector).hidden = !text;
   }
 
+  // Keep editor content as plain text while highlighting figures like 35% and 1,000+.
+  function highlightMetrics(node) {
+    const parts = node.textContent.split(/(\b\d+(?:,\d{3})*(?:\.\d+)?[%+])/);
+    if (parts.length > 1) {
+      node.replaceChildren(...parts.map((part, i) => i % 2 ? element("b", part, "metric") : part));
+    }
+  }
+
   document.title = profile.name + " | " + profile.role;
   $('meta[name="description"]').content = profile.name + " — " + profile.role + ". " + profile.intro;
   all("[data-name]").forEach(node => node.textContent = profile.name);
   fill("#first-name", profile.shortName || profile.name.split(" ")[0]);
   fill("#status", profile.status);
-  fill("#location", profile.location);
+  fill("#location", profile.location ? "Based in " + profile.location : "");
   if ((profile.shortName || profile.name.split(" ")[0]).length >= 6) $("h1").classList.add("long-name");
   fill("#role", profile.role);
   fill("#summary", profile.intro);
@@ -100,6 +108,7 @@
   }
 
   function showDialog(content, className) {
+    content.querySelectorAll(".description, .cv-intro, .cv-detail").forEach(highlightMetrics);
     dialog.className = className;
     $("#dialog-body").replaceChildren(content);
     dialog.showModal();
@@ -186,21 +195,74 @@
     $("#specialties").append(tags(profile.specialties));
   } else $("#specialties").hidden = true;
 
-  profile.experience.forEach(job => {
+  profile.experience.forEach((job, index) => {
     const row = element("li");
     row.append(element("strong", job.title), element("span", job.place), element("small", job.dates));
     if (job.details) {
       const details = element("details");
+      details.open = index === 0;
       details.append(element("summary","Role highlights"), element("p",job.details));
       row.append(details);
     }
     $("#history ol").append(row);
   });
+  all("#summary, #bio p, .card-body p, #history details p").forEach(highlightMetrics);
   $("#history").hidden = !profile.experience.length;
   $("#about").hidden = !profile.about.length && !profile.experience.length && !$("#about .socials:not([hidden])");
   $("#skills").hidden = !profile.skills.length;
   $("#projects").hidden = !profile.projects.length;
   if ($("#projects").hidden) $(".buttons a").hidden = true;
+
+  // The computer is a native toggle so touch and keyboard users can play too.
+  const computer = $(".computer");
+  const gaze = $(".gaze");
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  computer.addEventListener("click", () => {
+    computer.setAttribute("aria-pressed", computer.getAttribute("aria-pressed") !== "true");
+    if (motion.matches) {
+      $(".beam").animate([{transform: "translateY(0)"}, {transform: "translateY(330px)"}], 650);
+    }
+  });
+
+  function resetGaze() {
+    gaze.style.removeProperty("transform");
+  }
+  function lookAtPointer(event) {
+    if (event.pointerType === "touch") return;
+    const rect = computer.getBoundingClientRect();
+    // The eyes sit at (580, 249) in the 1200 x 800 illustration.
+    const x = (event.clientX - rect.left) / rect.width - 580 / 1200;
+    const y = (event.clientY - rect.top) / rect.height - 249 / 800;
+    const distance = Math.max(.45, Math.hypot(x, y));
+    gaze.style.transform = `translate(${24 * x / distance}px, ${14 * y / distance}px)`;
+  }
+
+  let reveal;
+  function configureMotion() {
+    const hero = $("#home");
+    if (!motion.matches) {
+      hero.removeEventListener("pointermove", lookAtPointer);
+      hero.removeEventListener("pointerleave", resetGaze);
+      resetGaze();
+      reveal?.disconnect();
+      return;
+    }
+    hero.addEventListener("pointermove", lookAtPointer, {passive: true});
+    hero.addEventListener("pointerleave", resetGaze);
+    if ("IntersectionObserver" in window) {
+      reveal = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("arrived");
+          observer.unobserve(entry.target);
+        }
+      });
+      all(".project, .skill-group, #specialties, #about > div, #contact .wrap")
+        .forEach(node => reveal.observe(node));
+    }
+  }
+  configureMotion();
+  motion.addEventListener("change", configureMotion);
 
   // The built-in resume is generated from the same data as the site.
   function openResume(event) {
@@ -209,6 +271,7 @@
     const name = element("h2", profile.name);
     name.id = "dialog-title";
     page.append(name, element("strong", [profile.role, profile.location].filter(Boolean).join(" · ")));
+    if (profile.status) page.append(element("div", profile.status));
     const contacts = element("div", "", "cv-contacts");
     if (profile.email) {
       const email = element("a", profile.email);
@@ -229,7 +292,7 @@
     print.onclick = () => window.print();
     controls.append(print);
     page.append(controls);
-    if (profile.intro) page.append(element("p", profile.intro));
+    if (profile.intro) page.append(element("p", profile.intro, "cv-intro"));
     if (profile.skills.length) page.append(element("h3", "Technical skills"));
     profile.skills.forEach(group => {
       const line = element("p", group.items.join(", "));
@@ -318,11 +381,17 @@
     $("#theme use").setAttribute("href", dark ? "#sun" : "#moon");
   }
   themeLabel();
-  $("#theme").onclick = () => {
+  function switchTheme() {
     const root = document.documentElement;
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
     try { localStorage.setItem("portfolio-theme", root.dataset.theme) } catch {}
     themeLabel();
+  }
+  $("#theme").onclick = () => {
+    if (!motion.matches || !document.startViewTransition) return switchTheme();
+    const {left, top, width, height} = $("#theme").getBoundingClientRect();
+    document.documentElement.style.setProperty("--switch-center", `${left + width / 2}px ${top + height / 2}px`);
+    document.startViewTransition(switchTheme);
   };
 
   let timeout;

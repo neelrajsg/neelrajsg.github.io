@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Neelraj S G is a software engineer in Bengaluru building Java and Spring Boot services, React interfaces, and DICOM imaging tools.">
-  <title>Neelraj S G | Software Engineer</title>
+  <meta name="description" content="Neelraj S G is a full-stack software engineer at BMEC Imaging in Bengaluru, building healthtech products for medical imaging and electronic health records.">
+  <title>Neelraj S G | Full-Stack Software Engineer</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script>
@@ -69,7 +69,57 @@
           </div>
         </div>
         <div class="illustration">
-          <img src="assets/desk.webp" width="1200" height="800" alt="A smiling retro computer, a leafy plant, and a cup of coffee" fetchpriority="high">
+          <svg class="circuits" viewBox="0 0 1200 800" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <g id="traces">
+              <path pathLength="100" d="M395 189H318L182 53H62"/>
+              <path pathLength="100" d="M384 226H297L260 189H156L94 127H42"/>
+              <path pathLength="100" d="M476 128V54L391 -31H237"/>
+              <path pathLength="100" d="M749 96V39L813 -25H943"/>
+              <path pathLength="100" d="M904 368H968L1004 332H1113L1162 283"/>
+              <path pathLength="100" d="M870 452H970L1000 422H1135"/>
+            </g>
+            <use class="signal" href="#traces"/>
+            <g fill="var(--paper)">
+              <circle cx="62" cy="53" r="9"/><circle cx="42" cy="127" r="9"/>
+              <circle cx="237" cy="-31" r="9"/><circle cx="943" cy="-25" r="9"/>
+              <circle cx="1162" cy="283" r="9"/><circle cx="1135" cy="422" r="9"/>
+            </g>
+          </svg>
+          <button type="button" class="computer" aria-label="Heart eyes on the retro computer" aria-pressed="false" title="Toggle heart eyes">
+            <img src="assets/desk.webp" width="1200" height="800" alt="" fetchpriority="high" draggable="false">
+            <svg class="crt" viewBox="0 0 1200 800" aria-hidden="true">
+              <defs>
+                <radialGradient id="glass">
+                  <stop stop-color="#341947"/><stop offset="1" stop-color="#100b14"/>
+                </radialGradient>
+                <pattern id="scanlines" patternUnits="userSpaceOnUse" width="8" height="8">
+                  <path d="M0 1H8" stroke="#cca6ff" stroke-opacity=".09" stroke-width="2"/>
+                </pattern>
+                <clipPath id="screen">
+                  <path d="M372 338Q375 173 421 145Q450 113 638 124C764 128 766 135 769 234Q775 391 744 411Q728 434 441 409Q364 406 372 338Z"/>
+                </clipPath>
+                <path id="heart" d="M-12 -24H-4V-16H4V-24H24V-16H32V8H24V16H16V24H8V32H-8V24H-16V16H-24V8H-32V-16H-24V-24Z"/>
+              </defs>
+              <g clip-path="url(#screen)">
+                <rect x="360" y="110" width="425" height="320" fill="url(#glass)"/>
+                <path d="M409 213Q397 211 417 179Q448 141 478 143Q495 146 477 156Q443 171 420 205Q414 213 409 213M397 229Q404 222 409 232Q411 250 400 249Q390 248 397 229" fill="#fff7e8"/>
+                <g class="face" transform="rotate(1 580 273)" fill="#dfaaff">
+                  <g class="gaze">
+                    <g class="eyes">
+                      <rect x="501" y="218" width="28" height="62" rx="2"/>
+                      <rect x="631" y="218" width="28" height="62" rx="2"/>
+                    </g>
+                    <g class="hearts" fill="#ff80b9">
+                      <use href="#heart" x="515" y="246"/><use href="#heart" x="645" y="246"/>
+                    </g>
+                  </g>
+                  <path d="M486 302H512V324H535V346H624V324H647V302H673V326H651V350H629V374H530V350H508V326H486Z"/>
+                </g>
+                <rect x="360" y="110" width="425" height="320" fill="url(#scanlines)"/>
+                <rect class="beam" x="360" y="100" width="425" height="8" fill="#e6c7ff" opacity=".18"/>
+              </g>
+            </svg>
+          </button>
         </div>
       </div>
     </section>

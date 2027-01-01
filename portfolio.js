@@ -3,47 +3,47 @@
 window.portfolio = {
   name: "Neelraj S G",
   shortName: "Neelraj",
-  role: "Software Engineer",
-  status: "Open to opportunities",
+  role: "Full-Stack Software Engineer",
+  status: "Open to roles worldwide, including remote",
   location: "Bengaluru, India",
-  intro: "I build Java APIs and React interfaces for hospitals at BMEC Imaging. I also develop DicomDesk, an offline viewer for CT and MRI scans.",
+  intro: "At BMEC Imaging, I build tools that help hospital teams manage patient records and review CT and MRI scans. I’ve also automated smart TV release checks at LG and built REST APIs for satellite data at ISRO. I’m now learning retrieval-augmented generation (RAG) and agentic AI.",
   email: "neelrajsg@gmail.com",
   github: "https://github.com/neelrajsg",
   linkedin: "https://www.linkedin.com/in/neelrajsg/",
   resume: "", // Leave blank to use the built-in, printable résumé.
   resumePDF: "assets/Neelraj-S-G-Resume.pdf", // Optional PDF download inside the built-in résumé.
   about: [
-    "I’m a software engineer in Bengaluru. My first role at ISRO involved a stream of satellite telemetry. At LG SoftIndia, I wrote Python tools to check webOS releases. Today, I work on hospital records and medical imaging at BMEC Imaging.",
-    "One problem I enjoy solving is how to keep an application responsive while it handles a lot of data. In DicomDesk, I use Java 21 virtual threads to process incoming studies while the user browses scans.",
-    "I’m interested in Java backend and full-stack roles, especially on teams building healthcare products."
+    "My focus is healthtech, especially medical imaging and electronic health records (EHRs). As a software engineer at BMEC Imaging, I build the APIs and React interfaces hospital staff use to manage admissions, prescriptions and discharge.",
+    "In DicomDesk, I process incoming scans in the background so clinicians can keep reviewing images while new studies load. I tackled a different performance problem at ISRO, where I cut API latency by 35% for a system processing 1,000+ satellite telemetry records a day.",
+    "I’m also exploring generative AI. I’m learning how to use a team’s own documents to help large language models (LLMs) answer questions, and how AI agents can call APIs to complete multi-step tasks."
   ],
-  contact: "Hiring for a software engineering role or curious about one of my projects? I’d be happy to talk.",
+  contact: "I’m open to remote, hybrid and on-site work worldwide. My first choice is healthtech, especially medical imaging and clinical software. I also welcome backend and full-stack roles in other industries.",
 
   skills: [
-    { title: "Languages & UI", items: ["Java 21", "Python", "JavaScript", "SQL", "React", "JavaFX", "HTML", "CSS"] },
     { title: "Backend & data", items: ["Spring Boot", "Spring Security", "REST APIs", "Hibernate", "PostgreSQL", "MySQL", "SQLite", "Redis"] },
+    { title: "Languages & UI", items: ["Java 21", "Python", "JavaScript", "SQL", "React", "JavaFX", "HTML", "CSS"] },
     { title: "Tools & delivery", items: ["Git", "Maven", "JUnit 5", "Postman", "Docker", "Linux", "AWS EC2 / S3", "Flyway"] }
   ],
-  specialties: ["DICOM", "dcm4che", "FHIR R4", "Spring MVC", "Spring Data JPA", "JDBC", "Mockito", "CI/CD", "Microservices", "Concurrency"],
+  specialties: ["DICOM", "FHIR R4", "dcm4che", "Microservices", "Concurrency", "Test automation", "CI/CD", "Spring MVC", "Spring Data JPA", "JDBC", "Mockito"],
 
   experience: [
     {
       title: "Software Engineer",
       place: "BMEC Imaging Pvt. Ltd.",
       dates: "Mar 2026 – Present",
-      details: "Built Spring Boot APIs and React screens for admissions, prescriptions and discharge. Implemented role-based access, tuned PostgreSQL queries and wrote JUnit 5 and Mockito tests. Developed an MRI pipeline for registration, segmentation and volume measurement."
+      details: "I develop DicomDesk, an offline DICOM viewer, and build Spring Boot APIs and React interfaces for electronic health records. I’ve added role-based access to patient records, optimized PostgreSQL queries and automated MRI registration, segmentation and volume measurement."
     },
     {
       title: "Software Engineer",
       place: "LG SoftIndia",
       dates: "Jun 2025 – Mar 2026",
-      details: "Automated webOS integration checks, updates and release validation with Python on Linux. Developed backend features for a European Copilot deployment."
+      details: "Automated webOS updates and release checks with Python on Linux so engineers could validate each build with fewer manual steps. Developed backend features for a European Copilot deployment."
     },
     {
       title: "Project Trainee",
       place: "Indian Space Research Organisation (ISRO)",
       dates: "Feb 2025 – May 2025",
-      details: "Built APIs for 1,000+ telemetry records per day and reduced latency by 35%. Real-time processing and visualization improved anomaly detection accuracy by 40%."
+      details: "Cut API latency by 35% for a system processing 1,000+ satellite telemetry records a day. Helped improve anomaly detection accuracy by 40% with real-time data processing and visualization."
     },
     {
       title: "B.Tech in Computer Engineering",
@@ -63,8 +63,8 @@ window.portfolio = {
     {
       title: "DicomDesk Enterprise",
       category: "BMEC Imaging · In development",
-      summary: "An offline Windows workstation for receiving, viewing and exporting medical scans.",
-      details: "I built study navigation, calibrated measurement tools and DICOM networking with dcm4che. The workstation indexes incoming studies in SQLite and uses virtual threads to keep the JavaFX viewer responsive. I also worked on integrity checks and DICOMDIR exports. Development and validation are ongoing.",
+      summary: "An offline viewer that lets clinicians review and measure CT and MRI scans while new studies load.",
+      details: "I used dcm4che to receive DICOM studies and SQLite to index them locally on Windows. Java 21 virtual threads handle incoming scans in the background, keeping the JavaFX controls responsive. I also built calibrated measurement tools and worked on integrity checks and DICOMDIR exports. Validation is ongoing.",
       tools: ["Java 21", "JavaFX", "DICOM", "SQLite"],
       image: "assets/dicomdesk.svg",
       demo: "", repo: ""
@@ -72,35 +72,35 @@ window.portfolio = {
     {
       title: "CareFlow",
       category: "Personal project · In development",
-      summary: "A clinical integration platform for sharing patient records across hospital systems.",
-      details: "I’m building a FHIR R4 integration layer for hospital, laboratory and pharmacy systems. Spring Boot handles the REST endpoints, Spring Security controls access, and Spring Data JPA maps records to PostgreSQL. I use Flyway to keep schema changes repeatable.",
+      summary: "I’m building a shared API so hospital, lab and pharmacy systems can exchange patient records.",
+      details: "Each system can store patient information differently. CareFlow uses the FHIR R4 standard to give them a common format for exchanging records. I’m building REST APIs with Spring Boot and Spring Security, storing records in PostgreSQL with Spring Data JPA and managing schema changes with Flyway.",
       tools: ["Spring Boot", "FHIR R4", "PostgreSQL"],
       image: "assets/careflow.svg",
       demo: "", repo: "https://github.com/neelrajsg/CareFlow"
     },
     {
-      title: "CampusCore",
-      category: "Academic project",
-      summary: "A Java portal for 70+ students and faculty to manage attendance, grades and schedules.",
-      details: "I built the portal using Java MVC. Students can review their academic records and timetables, while faculty can update grades and attendance. Servlets handle requests, JSP renders each page, and JDBC connects the application to MySQL.",
-      tools: ["Java", "JSP", "Servlets", "MySQL"],
-      image: "assets/campuscore.svg",
-      demo: "", repo: "https://github.com/neelrajsg/StudentManagementSystem"
-    },
-    {
       title: "Satellite Telemetry",
       category: "ISRO · Project traineeship",
-      summary: "REST APIs for more than 1,000 satellite telemetry records a day, with 35% lower latency.",
-      details: "At ISRO, I optimized the backend that processed incoming satellite data. Real-time processing and visualization improved anomaly detection accuracy by 40%. I also supported three rounds of validation.",
+      summary: "Real-time telemetry analysis improved anomaly detection accuracy by 40%.",
+      details: "Engineers needed to spot unusual readings as data arrived. I optimized REST APIs that processed 1,000+ satellite telemetry records a day, cutting latency by 35%. I also helped build real-time visualizations and supported three rounds of validation.",
       tools: ["REST APIs", "Data processing", "Visualization"],
       image: "assets/telemetry.svg",
       demo: "", repo: ""
     },
     {
+      title: "CampusCore",
+      category: "Academic project",
+      summary: "One portal for 70+ students and faculty to check grades, track attendance and view timetables.",
+      details: "Students can look up their own grades and schedules without asking an instructor. I built separate views for students and faculty so instructors can record attendance and update grades in the same system. The Java application uses Servlets, JSP and JDBC with MySQL.",
+      tools: ["Java", "JSP", "Servlets", "MySQL"],
+      image: "assets/campuscore.svg",
+      demo: "", repo: "https://github.com/neelrajsg/StudentManagementSystem"
+    },
+    {
       title: "Smart Hospital Management System",
       category: "BMEC Imaging",
-      summary: "Clinical software for managing patient records, admissions, prescriptions and discharge.",
-      details: "I built React screens and Spring Boot services for hospital staff. I mapped electronic health records to PostgreSQL, implemented role-based access, tuned queries and tested the service and API layers with JUnit 5 and Mockito.",
+      summary: "Hospital staff can manage admissions, prescriptions and discharge in one patient record.",
+      details: "I built React screens and Spring Boot APIs that let staff retrieve and update records according to their role. I tuned PostgreSQL queries for patient lookups and used JUnit 5 and Mockito to test the services and APIs.",
       tools: ["Spring Boot", "React", "PostgreSQL", "Redis"],
       image: "assets/hospital.svg",
       demo: "", repo: ""
@@ -108,8 +108,8 @@ window.portfolio = {
     {
       title: "MRI Stroke Analysis",
       category: "BMEC Imaging · Engineering project",
-      summary: "An image-processing pipeline that converts MRI studies into segmentations and volume measurements.",
-      details: "I integrated DICOM-to-NIfTI conversion, preprocessing and registration to the MNI template. The pipeline uses nnU-Net to segment images and calculates volumes from the resulting masks.",
+      summary: "A single pipeline takes MRI scans from raw images to segmented regions and volume measurements.",
+      details: "I connected the processing steps so users don’t have to run each one separately. The pipeline converts DICOM scans to NIfTI, prepares and aligns the images to the MNI template, then uses nnU-Net to segment them. It calculates volumes from the resulting masks.",
       tools: ["DICOM", "NIfTI", "nnU-Net"],
       image: "assets/mri.svg",
       demo: "", repo: ""
@@ -117,8 +117,8 @@ window.portfolio = {
     {
       title: "Construction Dashboard",
       category: "Public project",
-      summary: "A monitoring dashboard for viewing sensor readings and tracking construction progress.",
-      details: "The dashboard brings project metrics into a browser view. Charts help teams compare readings across sites and alerts draw attention to unusual conditions.",
+      summary: "Teams can compare sensor readings and track progress across construction sites in one view.",
+      details: "I built browser-based charts that let teams compare readings side by side. Alerts flag unusual conditions so teams can see which sites need attention.",
       tools: ["JavaScript", "Data visualization"],
       image: "assets/construction.svg",
       demo: "", repo: "https://github.com/neelrajsg/Dashboard-for-real-time-monitoring-of-construction-projects"
@@ -126,8 +126,8 @@ window.portfolio = {
     {
       title: "IoT Plant Monitor",
       category: "Public project",
-      summary: "A compact sensor project that connects plant monitoring hardware to the cloud.",
-      details: "I used C++ and a small set of components to connect plant sensors to a cloud service. The project explores how a simple device can make its readings available remotely.",
+      summary: "A connected sensor lets growers check on plants remotely.",
+      details: "I wrote C++ code to send sensor readings to a cloud service so users can check the latest measurements without visiting the device.",
       tools: ["C++", "IoT", "Cloud"],
       image: "assets/plant.svg",
       demo: "", repo: "https://github.com/neelrajsg/Iot-plant-monitering-system"
@@ -135,8 +135,8 @@ window.portfolio = {
     {
       title: "Airport Reservation System",
       category: "Public project",
-      summary: "A Java application for booking flights and handling passenger reservations.",
-      details: "I built this project to practice modeling flight reservations in Java. The repository contains the application code for the booking workflow.",
+      summary: "A Java app for booking flights and managing passenger reservations.",
+      details: "I modeled the booking process in Java to connect passenger details with the corresponding flight reservation.",
       tools: ["Java"],
       image: "assets/airport.svg",
       demo: "", repo: "https://github.com/neelrajsg/AirportReservationSystem"
@@ -144,8 +144,8 @@ window.portfolio = {
     {
       title: "Pastapure ENT Hospital",
       category: "Website",
-      summary: "A responsive clinic website that attracted over 500 visitors in its first quarter.",
-      details: "I built the hospital website using HTML, CSS and JavaScript. I adapted the navigation and page layout for phones and desktop browsers and used GitHub Pages for hosting.",
+      summary: "The clinic’s new website reached 500+ visitors in its first quarter.",
+      details: "I built the site so patients could find hospital information on a phone as easily as on a desktop. I adapted the navigation and layout for smaller screens with HTML, CSS and JavaScript and deployed the site on GitHub Pages.",
       tools: ["HTML", "CSS", "JavaScript"],
       image: "assets/clinic.svg",
       demo: "", repo: "https://github.com/neelrajsg/Pastapure-ENT-Hospital"
@@ -153,8 +153,8 @@ window.portfolio = {
     {
       title: "Sneakers Shopping Portal",
       category: "Practice project",
-      summary: "An interactive sneaker storefront built with plain HTML, CSS and JavaScript.",
-      details: "I used this storefront to practice product layouts and browser interactions. The repository includes the source code and previews of the shopping interface.",
+      summary: "An interactive storefront for browsing sneakers and viewing product details.",
+      details: "I built the product layouts in HTML and CSS and used plain JavaScript to handle shoppers’ interactions with the catalog.",
       tools: ["HTML", "CSS", "JavaScript"],
       image: "assets/store.svg",
       demo: "", repo: "https://github.com/neelrajsg/Interactive-and-Dynamic-Sneakers-Shopping-Portal"
@@ -162,8 +162,8 @@ window.portfolio = {
     {
       title: "Media Player",
       category: "Public project",
-      summary: "A Java application that can play multiple selected media files at the same time.",
-      details: "I built the file selection and playback workflow so a user can load several media files and play them together.",
+      summary: "A Java player that lets users select several media files and play them together.",
+      details: "I combined file selection and simultaneous playback in one app so users can start multiple files without opening a separate player for each one.",
       tools: ["Java"],
       image: "assets/player.svg",
       demo: "", repo: "https://github.com/neelrajsg/MediaPlayer"
