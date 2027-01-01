@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="Arial,sans-serif" fill="#201e30">
+<rect x="0" y="0" width="720" height="420" rx="0" fill="#ffde9c" stroke="none" stroke-width="1"/>
+<circle cx="-65" cy="374" r="258" fill="none" stroke="#ecb951" stroke-width="3"/>
+<circle cx="-65" cy="374" r="218" fill="none" stroke="#ecb951" stroke-width="3"/>
+<circle cx="698" cy="-18" r="202" fill="none" stroke="#ecb951" stroke-width="3"/>
+<circle cx="698" cy="-18" r="242" fill="none" stroke="#ecb951" stroke-width="3"/>
+<g transform="translate(66 62) rotate(0)">
+<path transform="scale(1.5)" d="M0-20Q3-3 20 0Q3 3 0 20Q-3 3-20 0Q-3-3 0-20" fill="#fff" stroke="none" stroke-width="2"/></g>
+<g transform="translate(657 148) rotate(0)">
+<path transform="scale(1.7)" d="M0-20Q3-3 20 0Q3 3 0 20Q-3 3-20 0Q-3-3 0-20" fill="#fff" stroke="none" stroke-width="2"/></g>
+<g transform="translate(681 105) rotate(0)">
+<path transform="scale(0.75)" d="M0-20Q3-3 20 0Q3 3 0 20Q-3 3-20 0Q-3-3 0-20" fill="#ecb951" stroke="none" stroke-width="2"/></g>
+<g transform="translate(63 49) rotate(0)">
+<rect x="5" y="7" width="594" height="403" rx="19" fill="#1c11393a" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="594" height="397" rx="18" fill="#fdfbf4" stroke="#1c1c29" stroke-width="3"/>
+<text x="29" y="48" font-size="26" fill="#1c1c29" font-weight="700">Site monitor</text>
+<rect x="457" y="23" width="105" height="31" rx="8" fill="#eee9e1" stroke="none" stroke-width="1"/>
+<text x="478" y="44" font-size="16" fill="#1c1c29" font-weight="600">All sites</text>
+<rect x="26" y="83" width="542" height="271" rx="12" fill="#242133" stroke="none" stroke-width="1"/>
+<text x="48" y="122" font-size="20" fill="#fff" font-weight="700">Sensor readings</text>
+<path d="M52 160H543" fill="none" stroke="#4a4654" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 207H543" fill="none" stroke="#4a4654" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 254H543" fill="none" stroke="#4a4654" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 301H543" fill="none" stroke="#4a4654" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="53" y="257" width="21" height="46" rx="6" fill="#ffc759" stroke="none" stroke-width="1"/>
+<rect x="89" y="223" width="21" height="80" rx="6" fill="#ffc759" stroke="none" stroke-width="1"/>
+<rect x="125" y="204" width="21" height="99" rx="6" fill="#ffc759" stroke="none" stroke-width="1"/>
+<rect x="161" y="216" width="21" height="87" rx="6" fill="#ffc759" stroke="none" stroke-width="1"/>
+<rect x="197" y="234" width="21" height="69" rx="6" fill="#ffc759" stroke="none" stroke-width="1"/>
+<rect x="233" y="193" width="21" height="110" rx="6" fill="#ffc759" stroke="none" stroke-width="1"/>
+<rect x="269" y="158" width="21" height="145" rx="6" fill="#ffc759" stroke="none" stroke-width="1"/>
+<rect x="305" y="195" width="21" height="108" rx="6" fill="#ffc759" stroke="none" stroke-width="1"/>
+<rect x="341" y="227" width="21" height="76" rx="6" fill="#ffc759" stroke="none" stroke-width="1"/>
+<rect x="377" y="174" width="21" height="129" rx="6" fill="#ffc759" stroke="none" stroke-width="1"/>
+<rect x="413" y="156" width="21" height="147" rx="6" fill="#a28aff" stroke="none" stroke-width="1"/>
+<rect x="449" y="180" width="21" height="123" rx="6" fill="#ffc759" stroke="none" stroke-width="1"/>
+<rect x="485" y="191" width="21" height="112" rx="6" fill="#ffc759" stroke="none" stroke-width="1"/>
+<rect x="521" y="155" width="21" height="148" rx="6" fill="#ffc759" stroke="none" stroke-width="1"/>
+</g>
+
+</svg>

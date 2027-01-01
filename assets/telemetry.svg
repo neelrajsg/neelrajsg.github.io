@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="Arial,sans-serif" fill="#201e30">
+<rect x="0" y="0" width="720" height="420" rx="0" fill="#c8dcff" stroke="none" stroke-width="1"/>
+<circle cx="-65" cy="374" r="258" fill="none" stroke="#9bbde8" stroke-width="3"/>
+<circle cx="-65" cy="374" r="218" fill="none" stroke="#9bbde8" stroke-width="3"/>
+<circle cx="698" cy="-18" r="202" fill="none" stroke="#9bbde8" stroke-width="3"/>
+<circle cx="698" cy="-18" r="242" fill="none" stroke="#9bbde8" stroke-width="3"/>
+<g transform="translate(66 62) rotate(0)">
+<path transform="scale(1.5)" d="M0-20Q3-3 20 0Q3 3 0 20Q-3 3-20 0Q-3-3 0-20" fill="#fff" stroke="none" stroke-width="2"/></g>
+<g transform="translate(657 148) rotate(0)">
+<path transform="scale(1.7)" d="M0-20Q3-3 20 0Q3 3 0 20Q-3 3-20 0Q-3-3 0-20" fill="#fff" stroke="none" stroke-width="2"/></g>
+<g transform="translate(681 105) rotate(0)">
+<path transform="scale(0.75)" d="M0-20Q3-3 20 0Q3 3 0 20Q-3 3-20 0Q-3-3 0-20" fill="#9bbde8" stroke="none" stroke-width="2"/></g>
+<g transform="translate(63 49) rotate(0)">
+<rect x="5" y="7" width="594" height="403" rx="19" fill="#1c11393a" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="594" height="397" rx="18" fill="#1d294a" stroke="#1c1c29" stroke-width="3"/>
+<circle cx="27" cy="27" r="5" fill="#fb7971" stroke="none" stroke-width="1"/>
+<circle cx="44" cy="27" r="5" fill="#fbc353" stroke="none" stroke-width="1"/>
+<circle cx="61" cy="27" r="5" fill="#5dc982" stroke="none" stroke-width="1"/>
+<text x="108" y="34" font-size="22" fill="#fff" font-weight="600">Satellite telemetry</text>
+<circle cx="503" cy="28" r="5" fill="#64e2a9" stroke="none" stroke-width="1"/>
+<text x="516" y="33" font-size="14" fill="#cfdaf9" font-weight="500">Stream</text>
+<path d="M23 82H571" fill="none" stroke="#374567" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23 123H571" fill="none" stroke="#374567" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23 164H571" fill="none" stroke="#374567" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23 205H571" fill="none" stroke="#374567" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23 246H571" fill="none" stroke="#374567" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23 287H571" fill="none" stroke="#374567" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23 328H571" fill="none" stroke="#374567" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23 369H571" fill="none" stroke="#374567" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22 115L25 122L32 125L39 122L46 121L53 122L60 117L67 105L74 96L81 102L88 119L95 130L102 128L109 119L116 115L123 115L130 110L137 101L144 100L151 112L158 129L165 134L172 124L179 68L186 108L193 109L200 108L207 105L214 109L221 122L228 134L235 131L242 115L249 103L256 103L263 109L270 112L277 112L284 117L291 128L298 133L305 122L312 105L319 97L326 104L333 114L340 119L347 119L354 122L361 128L368 125L375 111L382 97L389 97L396 111L403 123L410 125L417 122L424 121L431 122L438 116L445 103L452 96L459 104L466 121L473 131L480 127L487 118L494 115L501 114L508 109L515 101L522 101L529 115L536 131L543 133L550 122L557 111L564 108" fill="none" stroke="#6fface" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22 206L25 224L32 221L39 209L46 201L53 201L60 200L67 196L74 195L81 205L88 221L95 226L102 215L109 200L116 194L123 198L130 201L137 201L144 203L151 214L158 224L165 220L172 204L179 191L186 191L193 200L200 207L207 208L214 210L221 217L228 220L235 211L242 194L249 186L256 194L263 208L270 215L277 213L284 212L291 215L298 168L305 201L312 188L319 189L326 203L333 218L340 220L347 213L354 208L361 208L368 204L375 195L382 189L389 197L396 214L403 224L410 219L417 207L424 201L431 201L438 200L445 195L452 196L459 208L466 222L473 225L480 213L487 198L494 194L501 198L508 201L515 201L522 204L529 216L536 224L543 219L550 202L557 190L564 192" fill="none" stroke="#f3c867" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22 297L25 316L32 305L39 288L46 281L53 287L60 295L67 297L74 298L81 305L88 312L95 309L102 294L109 280L116 280L123 292L130 303L137 304L144 303L151 305L158 307L165 299L172 284L179 277L186 286L193 302L200 310L207 307L214 302L221 301L228 299L235 291L242 281L249 281L256 296L263 312L270 314L277 304L284 295L291 293L298 293L305 288L312 284L319 291L326 307L333 317L340 311L347 296L354 287L361 288L368 291L375 290L382 291L389 300L396 313L403 315L410 302L417 242L424 281L431 288L438 295L445 297L452 299L459 306L466 313L473 307L480 291L487 279L494 281L501 294L508 303L515 304L522 303L529 306L536 307L543 297L550 283L557 277L564 288" fill="none" stroke="#b5a0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M299 69V350" fill="none" stroke="#b9bfdf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="299" cy="166" r="6" fill="#f3c867" stroke="#fff" stroke-width="2"/>
+<rect x="311" y="90" width="150" height="41" rx="6" fill="#eff4ff" stroke="none" stroke-width="1"/>
+<text x="325" y="116" font-size="17" fill="#1c1c29" font-weight="600">Signal change</text>
+</g>
+
+</svg>

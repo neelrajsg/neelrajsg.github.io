@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Edit your portfolio</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="portfolio.js"></script>
+  <style>
+    .editor { width: min(92%, 820px); margin: 0 auto 48px }
+    .editor-bar { position: sticky; top: 0; z-index: 2; background: var(--paper); padding-block: 16px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 14px }
+    .editor .brand { font-size: 1.1rem }
+    .editor h1 { font-size: clamp(2.2rem,6vw,3.4rem); margin: 32px 0 14px }
+    .editor .btn { font-size: .94rem; min-height: 44px; padding: 10px 16px }
+    .editor p { color: var(--soft); max-width: 72ch }
+    .editor .help { padding: 18px 20px; margin: 22px 0; background: var(--wash); border-radius: 12px }
+    .editor [role=status] { font-weight: 650; color: #236547 }
+    .editor [role=status]:not(:empty) { padding: 12px 4px }
+    .editor details { border: 1px solid var(--line); background: var(--card); border-radius: 14px; margin: 14px 0 }
+    .editor summary { font: 750 1.24rem var(--heading); letter-spacing: -.025em; padding: 21px; cursor: pointer }
+    .editor summary::marker { color: var(--accent) }
+    .editor details > div { padding: 0 22px 22px }
+    .editor .fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
+    .editor label { display: block; font-size: .94rem; font-weight: 650 }
+    .editor input,.editor textarea { width: 100%; padding: 10px 12px; border: 1px solid #bfbdca; border-radius: 8px; font: 400 1rem/1.5 "DM Sans",sans-serif; color: var(--ink); background: #fff; margin-top: 5px; resize: vertical; display: block }
+    .editor .wide { grid-column: 1/-1 }
+    .editor .entry { padding-block: 20px; border-bottom: 1px solid var(--line) }
+    .editor .row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px }
+    .editor .row b { margin-right: auto }
+    .editor .row button { color: var(--ink); padding: 6px 10px; background: var(--wash); border-radius: 7px; font-size: .9rem; font-weight: 650 }
+    .editor .row button:last-child { color: #902134; background: #ffe9e9 }
+    .editor .row button:hover { filter: brightness(.95) }
+    .editor .row button:disabled { opacity: .42; cursor: default }
+    .editor .add { margin-top: 15px; color: var(--accent) }
+    @media (max-width: 580px) {
+      .editor .fields { grid-template-columns: minmax(0,1fr) }
+      .editor .brand { font-size: .94rem }
+      .editor .brand img { width: 28px }
+      .editor .btn { font-size: .82rem; padding: 8px 12px }
+      .editor .row b { width: 100% }
+      .editor details > div { padding: 0 14px 18px }
+    }
+  </style>
+</head>
+<body>
+  <main class="editor">
+    <div class="editor-bar">
+      <a class="brand" href="index.html" target="_blank" rel="noopener"><img src="assets/mark.svg" width="38" height="38" alt="">View saved site ↗</a>
+      <button class="btn primary" type="submit" form="editor">Download portfolio.js</button>
+    </div>
+    <p id="notice" role="status"></p>
+    <h1>Make it yours<span class="dot">.</span></h1>
+    <p>Update your details, move your best work to the top, and leave optional links blank to hide them.</p>
+    <div class="help">Changes stay in this tab until you download them. Replace the <strong>portfolio.js</strong> beside <strong>index.html</strong> with the downloaded file, then refresh the site. Publishing requires a separate push to GitHub.</div>
+    <form id="editor" autocomplete="off" novalidate></form>
+  </main>
+  <script>
+    // This page only creates a local file. It has no publishing permissions.
+    const data = window.portfolio;
+    const form = document.getElementById("editor");
+    const notice = document.getElementById("notice");
+    let changed = false;
+    function dirty() {
+      changed = true;
+      notice.textContent = "";
+    }
+    function add(parent, tag, text, css) {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (css) node.className = css;
+      parent.append(node);
+      return node;
+    }
+    function button(parent, label, action, css) {
+      const b = add(parent, "button", label, css);
+      b.type = "button";
+      b.onclick = action;
+      return b;
+    }
+    function section(name, open = false) {
+      const panel = add(form, "details");
+      panel.open = open;
+      add(panel, "summary", name);
+      return add(panel, "div");
+    }
+    function fields(parent, item, schema) {
+      const box = add(parent, "div", "", "fields");
+      for (const [key, label, type = "text"] of schema) {
+        const long = ["paragraph", "about"].includes(type);
+        const holder = add(box, "label", label, long || type === "list" ? "wide" : "");
+        const input = add(holder, long ? "textarea" : "input");
+        if (long) input.rows = type === "about" ? 7 : 3;
+        if (["url","email"].includes(type)) input.type = type;
+        input.required = ["name", "role", "title", "items"].includes(key);
+        const delimiter = type === "about" ? "\n\n" : ", ";
+        input.value = Array.isArray(item[key]) ? item[key].join(delimiter) : item[key] || "";
+        if (type === "url") {
+          input.placeholder = "https://…";
+          input.pattern = "https?://.+";
+          input.title = "Use a full web address starting with https://";
+        }
+        if (type === "asset") input.placeholder = "assets/filename or https://…";
+        input.oninput = () => {
+          dirty();
+          const value = input.value.trim();
+          if (type === "asset") {
+            const scheme = /^[a-z][a-z0-9+.-]*:/i.test(value);
+            input.setCustomValidity(scheme && !/^https?:\/\//i.test(value) ? "Use a relative path or an https:// address." : "");
+          }
+          if (type === "list" || type === "about") {
+            item[key] = value.split(type === "about" ? /\n\s*\n/ : /,/).map(v => v.trim()).filter(Boolean);
+          } else item[key] = value;
+        };
+      }
+    }
+    fields(section("Your profile", true), data, [
+      ["name","Full name"], ["shortName","First name in greeting"],
+      ["role","Professional title"], ["status","Availability (optional)"],
+      ["location","City and country"], ["resumePDF","Downloadable PDF in résumé view","asset"],
+      ["intro","Short introduction","paragraph"], ["about","About me (blank line between paragraphs)","about"],
+      ["email","Public email","email"], ["resume","Optional résumé PDF","asset"],
+      ["github","GitHub profile","url"], ["linkedin","LinkedIn profile","url"],
+      ["contact","Contact invitation","paragraph"], ["specialties","Additional skills, separated by commas","list"]
+    ]);
+    function group(key, title, noun, hint, schema) {
+      const part = section(title);
+      add(part,"p",hint);
+      const list = add(part,"div");
+      const records = data[key];
+      function render() {
+        list.replaceChildren();
+        records.forEach((item,index) => {
+          const entry = add(list,"div","","entry");
+          const row = add(entry,"div","","row");
+          add(row,"b",noun+" "+(index+1));
+          function move(step) {
+            const pos = index+step;
+            records.splice(pos,0,records.splice(index,1)[0]);
+            dirty();
+            render();
+            list.children[pos].querySelector("input").focus();
+          }
+          button(row,"↑ Up",()=>move(-1)).disabled = index === 0;
+          button(row,"↓ Down",()=>move(1)).disabled = index === records.length-1;
+          button(row,"Remove",()=>{
+            if (confirm("Remove this "+noun.toLowerCase()+" from the form?")) {
+              records.splice(index,1);
+              dirty();
+              render();
+            }
+          });
+          fields(entry,item,schema);
+        });
+      }
+      render();
+      button(part,"+ Add "+noun.toLowerCase(),()=>{
+        records.push(Object.fromEntries(schema.map(([key,label,type])=>[key,type==="list"?[]:""])));
+        dirty();
+        render();
+        list.lastElementChild.querySelector("input").focus();
+      },"text-button add");
+    }
+    group("projects","Projects","Project","The first three appear on the homepage and résumé. Put screenshots in assets/ and enter their path, or leave the image blank to use the project title.",[
+      ["title","Project name"],["image","Image file or URL","asset"],["category","Organization or project type"],["summary","Short summary","paragraph"],
+      ["details","What you built and how it works","paragraph"],["tools","Technologies, separated by commas","list"],
+      ["demo","Live demo URL","url"],["repo","Source code URL","url"]
+    ]);
+    group("skills","Technical skills","Group","Add a group for each area of expertise. New skills without a bundled logo get a two-letter badge.",[
+      ["title","Group name"],["items","Skills, separated by commas","list"]
+    ]);
+    group("experience","Experience & education","Entry","Start with your most recent work or qualification. Remove all entries to hide the timeline.",[
+      ["title","Role or qualification"],["place","Company or school"],["dates","Dates"],["details","Role highlights (optional)","paragraph"]
+    ]);
+    window.addEventListener("beforeunload",event=>{
+      if (changed) {
+        event.preventDefault();
+        event.returnValue = true;
+      }
+    });
+    form.onsubmit = event => {
+      event.preventDefault();
+      const invalid = form.querySelector(":invalid");
+      if (invalid) {
+        invalid.closest("details").open = true;
+        invalid.focus();
+        invalid.reportValidity();
+        return;
+      }
+      const text = "// Edit these details here or open edit.html.\nwindow.portfolio = "+JSON.stringify(data,null,2)+";\n";
+      const file = new Blob([text],{type:"text/javascript;charset=utf-8"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(file);
+      a.download = "portfolio.js";
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+      changed = false;
+      notice.textContent = "Download requested. Replace your site's portfolio.js with the new file, keeping the exact filename.";
+      window.scrollTo({top:0});
+    };
+  </script>
+</body>
+</html>

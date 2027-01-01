@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Neelraj S G is a software engineer in Bengaluru building Java and Spring Boot services, React interfaces, and DICOM imaging tools.">
+  <title>Neelraj S G | Software Engineer</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      if (localStorage.getItem("portfolio-theme") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch {}
+  </script>
+  <script defer src="portfolio.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13.7A9 9 0 0 1 10.3 3.1a9.05 9.05 0 1 0 10.6 10.6Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8.5 13h7m-7 4h5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2"/></symbol>
+    <symbol id="spark" viewBox="0 0 44 44"><path fill="#ffcf46" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" d="M22 2C25 16 27 18 41 21 27 25 25 27 22 41 18 27 16 25 2 22 16 18 18 16 22 2Z"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <noscript>This portfolio needs JavaScript to display the project and profile information.</noscript>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#home">
+        <img src="assets/mark.svg" alt="" width="42" height="42">
+        <span data-name></span>
+      </a>
+      <nav aria-label="Main menu" id="navigation">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="mobile-contact">Contact</a>
+      </nav>
+      <div class="actions">
+        <button class="icon-button" id="theme" aria-label="Switch to dark mode">
+          <svg class="icon" aria-hidden="true"><use href="#moon"/></svg>
+        </button>
+        <a class="talk" href="#contact">Let’s talk <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        <button class="icon-button" id="toggle" aria-expanded="false" aria-label="Toggle navigation" aria-controls="navigation">
+          <svg class="icon" aria-hidden="true"><use href="#menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero">
+      <div class="wrap hero-grid">
+        <div class="intro">
+          <div class="intro-meta"><span id="status"></span><span id="location"></span></div>
+          <h1>Hi, I’m <span class="greeting"><span id="first-name"></span>.<svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14Q65 -2 190 6Q198 7 196 11Q92 7 6 18Q0 18 3 14Z" fill="currentColor"/></svg></span></h1>
+          <p id="role"></p>
+          <p id="summary"></p>
+          <div class="buttons">
+            <a class="btn primary" href="#projects">View projects <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="btn secondary" id="resume" href="#resume-preview"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Resume</a>
+          </div>
+        </div>
+        <div class="illustration">
+          <img src="assets/desk.webp" width="1200" height="800" alt="A smiling retro computer, a leafy plant, and a cup of coffee" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="block wrap" id="projects">
+      <div class="section-header">
+        <h2>Featured projects<svg class="rays" aria-hidden="true" viewBox="0 0 38 38"><path d="m5 18 5-14m5 20 14-14m-7 23 13-4"/></svg></h2>
+        <button class="text-button" id="more" aria-expanded="false" aria-controls="project-grid">
+          <span>View all projects</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+      </div>
+      <div class="grid" id="project-grid"></div>
+      <a id="more-code" class="text-button" hidden>More on GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+    </section>
+
+    <section class="block wrap" id="skills">
+      <h2>Technical skills<svg class="spark" aria-hidden="true"><use href="#spark"/></svg></h2>
+      <div class="grid" id="skill-grid"></div>
+      <div id="specialties"></div>
+    </section>
+
+    <section class="block wrap about" id="about">
+      <div>
+        <h2>About me<span class="dot">.</span></h2>
+        <div id="bio"></div>
+        <div class="socials"></div>
+      </div>
+      <div id="history">
+        <h3>Experience &amp; education</h3>
+        <ol></ol>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <h2>Let’s talk<svg class="spark" aria-hidden="true"><use href="#spark"/></svg></h2>
+        <p id="message"></p>
+        <div class="email-row">
+          <a class="btn primary" id="email"><span></span> <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          <button id="copy-email" class="icon-button" aria-label="Copy email" title="Copy email"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
+        </div>
+        <p role="status" id="copied"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <small>© <span id="year"></span> <span data-name></span></small>
+    <a href="#home" class="text-button">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="dialog-title">
+    <form method="dialog"><button class="icon-button close" aria-label="Close" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></form>
+    <div id="dialog-body"></div>
+  </dialog>
+</body>
+</html>
