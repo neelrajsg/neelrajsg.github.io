@@ -168,7 +168,7 @@ h1 { font-size: clamp(3.7rem, 6.42vw, 5.65rem); font-weight: 800; letter-spacing
 .socials { margin-top: 16px; gap: 24px; color: var(--accent) }
 #history { padding-top: 10px }
 ol { padding: 0; list-style: none }
-#history li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: baseline; padding-block: 15px; border-top: 1px solid var(--line) }
+#history ol > li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: baseline; padding-block: 15px; border-top: 1px solid var(--line) }
 #history strong { font-size: 1.07rem }
 #history span { color: var(--soft); font-size: .96rem; grid-column: 1 }
 #history small { color: var(--soft); font-size: .88rem; grid-column: 2; grid-row: 1 }
@@ -188,26 +188,93 @@ dialog { width: min(580px, 90vw); max-height: 86dvh; padding: 0; background: var
 dialog::backdrop { background: #16132499; backdrop-filter: blur(4px) }
 dialog form { position: sticky; height: 0; top: 0; z-index: 1 }
 .close { position: absolute; top: 16px; right: 16px; background: var(--card); border: 1.5px solid var(--frame); width: 38px; height: 38px; font-size: 15px }
-.project-info, .resume-page article { padding: clamp(22px, 4vw, 36px) }
+.project-info { padding: clamp(22px, 4vw, 36px) }
 dialog h2 { font-size: clamp(1.8rem, 4vw, 2.35rem) }
 dialog .tags { margin: 16px 0 22px }
 dialog .description { font-size: 1.03rem; margin-top: 10px }
 dialog .cover { border-bottom: 1.5px solid var(--frame) }
-.resume-page { width: min(730px, 90vw); max-height: 92dvh }
-.resume-page h2 { padding-right: 42px }
-.resume-page strong { display: block; margin-top: 4px }
-.resume-page a { color: var(--accent) }
-.resume-page p { margin-top: 8px; color: var(--soft) }
-.resume-page h3 { margin-top: 26px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 1.16rem }
-.resume-page .btn { margin: 30px auto 0 }
-.resume-page .text-button { display: inline-flex; font-size: inherit; margin-left: .4em; min-height: auto; gap: 4px }
-.resume-page .socials { margin: 0 }
 #contact .socials { justify-content: center }
 .about:has(#history[hidden]) { grid-template-columns: 1fr; gap: 0 }
 .about:has(#bio:empty):not(:has(.socials:not([hidden]))) { grid-template-columns: 1fr }
 .about:has(#bio:empty):not(:has(.socials:not([hidden]))) > div:first-child { display: none }
 
-/* Profile, project context and résumé controls */
+/* Document viewer */
+.resume-page { width: min(880px, 95vw); max-width: 100%; max-height: 92dvh; scroll-padding-top: 76px; background: #e8e7ee }
+[data-theme=dark] .resume-page { background: #17161e }
+.resume-page form { z-index: 2 }
+.resume-page .close { top: 13px; right: 15px; border: 0 }
+.cv-toolbar, .cv-toolbar strong { display: flex; align-items: center; gap: 10px }
+.cv-toolbar {
+  position: sticky; top: 0; z-index: 1; background: var(--card);
+  padding: 11px 68px 13px 22px; border-bottom: 1px solid var(--line);
+}
+.cv-toolbar strong { margin-right: auto; font-family: var(--heading) }
+.cv-toolbar .btn { min-height: 40px; padding: 8px 14px; font-size: .9rem; gap: 7px; border-radius: 8px; box-shadow: 2px 2px var(--edge) }
+.cv-toolbar .btn:hover { transform: translateY(-1px) }
+
+/* Use the same type and line lengths on desktop and A4 paper, including in dark mode. */
+.cv-sheet {
+  --ink: #1b1926; --soft: #4c5061; --accent: #5134a5;
+  color-scheme: light; color: #303342; background: white;
+  width: min(210mm, 100% - 40px); margin: 24px auto; padding: 12mm 14mm;
+  box-shadow: 0 2px 5px #16132420, 0 10px 24px #16132412;
+  font-size: 10.5pt; line-height: 1.48;
+}
+.cv-sheet header, .cv-heading { display: flex; justify-content: space-between; gap: 12px; align-items: baseline }
+.cv-sheet header { align-items: center; border-bottom: 2px solid var(--ink); padding-bottom: 16px }
+.cv-sheet h2 { color: var(--ink); font-size: 26pt; letter-spacing: -.04em }
+.cv-role { color: var(--accent); font-size: 12.5pt; font-weight: 700; margin: 5px 0 2px }
+.cv-contacts { display: grid; gap: 3px; justify-items: end; font-size: 10pt; font-weight: 500 }
+.cv-sheet a { color: var(--accent) }
+.cv-sheet a:hover { text-decoration: underline }
+.cv-sheet h3 {
+  display: flex; align-items: center; gap: 14px; margin: 25px 0 12px;
+  color: var(--accent); text-transform: uppercase; font-size: 10.5pt; letter-spacing: .04em;
+}
+.cv-sheet h3::after { content: ""; height: 0; flex: 1; border-top: 1px solid #c8c4dc }
+.cv-entry + .cv-entry { margin-top: 14px }
+.cv-sheet h4 { margin: 0; font-size: 11pt; color: var(--ink); font-weight: 750 }
+.cv-sheet h4 span { color: var(--soft); font-weight: 500; font-size: 10.5pt }
+.cv-sheet h4 span::before { content: "  /  "; white-space: pre; color: #88849b }
+.cv-date { font-size: 10pt; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--soft) }
+.highlights { margin-top: 4px; padding-left: 1.26em }
+.highlights li + li { margin-top: 3px }
+.highlights li::marker { color: var(--accent) }
+.cv-skill { display: grid; grid-template-columns: 132px 1fr; gap: 8px }
+.cv-skill + .cv-skill { margin-top: 4px }
+.cv-skill b { color: var(--ink) }
+.cv-project { display: inline-flex; align-items: center; gap: 4px }
+.cv-project .icon { width: 1em; height: 1em }
+.cv-summary { margin-top: 2px }
+@media screen and (min-width: 920px) {
+  .cv-sheet { min-height: 297mm }
+}
+@media screen and (max-width: 880px) {
+  .cv-sheet { padding: 5vw }
+}
+@media screen and (max-width: 700px) {
+  .resume-page { width: 100%; max-height: 100dvh; border: 0; border-radius: 0 }
+  .cv-sheet { width: 100%; margin: 0; padding: 25px 6vw 38px; font-size: .94rem; line-height: 1.5 }
+  .cv-sheet header, .cv-heading { flex-direction: column; align-items: start; gap: 8px }
+  .cv-contacts { justify-items: start }
+  .cv-heading { gap: 2px }
+  .cv-sheet h4, .cv-role { font-size: 1rem }
+  .cv-sheet h4 span { display: block; font-size: .9rem }
+  .cv-sheet h4 span::before { content: none }
+  .cv-entry + .cv-entry { margin-top: 16px }
+  .cv-skill { display: block }
+  .cv-skill b { display: block; margin-top: 9px }
+  .cv-toolbar { padding-left: 5vw }
+}
+@media screen and (max-width: 510px) {
+  .cv-toolbar strong .icon, .cv-toolbar .primary + button span { display: none }
+  .cv-toolbar .btn { padding: 8px 10px; font-size: .85rem }
+}
+@media screen and (max-width: 370px) {
+  .cv-toolbar strong { display: none }
+}
+
+/* Profile and project context */
 .intro-meta { display: flex; align-items: center; flex-wrap: wrap; column-gap: 20px; row-gap: 5px; margin-bottom: 19px; font-size: .9rem; color: var(--soft); font-weight: 500 }
 .intro-meta #status { margin: 0 0 0 4px; color: var(--ink) }
 h1.long-name { font-size: min(5.64vw, 4.92rem) }
@@ -222,16 +289,7 @@ h1.long-name { font-size: min(5.64vw, 4.92rem) }
 .about { grid-template-columns: 1fr 1.12fr; gap: 7% }
 #history details { grid-column: 1/-1; margin-top: 6px }
 #history summary { cursor: pointer; font-size: .88rem; font-weight: 600; color: var(--accent) }
-#history details p { margin-top: 5px; font-size: .96rem; color: var(--soft) }
-.cv-contacts, .cv-buttons { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap }
-.cv-contacts { margin-top: 4px }
-.cv-contacts .socials { gap: 10px }
-.cv-buttons { margin: 17px 0 }
-.cv-buttons .btn { margin: 0; min-height: 42px; padding: 10px 16px; font-size: .9rem }
-.cv-buttons .primary { color: white }
-.cv-detail { display: block; margin-top: 3px }
-.cv-project { display: inline-flex; align-items: center; gap: 4px; font-weight: 750 }
-.cv-project .icon { width: 1em; height: 1em }
+#history .highlights { font-size: .96rem; color: var(--soft) }
 .shortcuts { display: flex; align-items: center; gap: 1px; padding-left: 14px; border-left: 1px solid var(--line); margin-left: 5px }
 .shortcuts img { width: 24px; height: 24px }
 @media (min-width: 1091px) and (max-width: 1140px) {
@@ -250,8 +308,6 @@ h1.long-name { font-size: min(5.64vw, 4.92rem) }
 @media (max-width:365px) {
   .intro-meta, .intro-meta #status { font-size: .78rem }
   .skill-group li { font-size: .9rem; gap: 6px }
-  .cv-buttons { gap: 8px }
-  .cv-buttons .btn { padding: 9px 11px }
 }
 
 /* Smaller screens */
@@ -298,7 +354,7 @@ h1.long-name { font-size: min(5.64vw, 4.92rem) }
   h1 { font-size: clamp(2.95rem, 13.3vw, 4.9rem) }
   #status, .intro .buttons { margin-left: 0; justify-content: center }
   #status { font-size: .85rem; margin-bottom: 14px }
-  #summary { max-width: 420px; margin: 15px auto 0 }
+  #summary { max-width: 420px; margin: 15px auto 0; text-wrap: balance }
   #role { font-size: clamp(1.25rem, 6.25vw, 1.9rem); margin-top: 16px }
   .intro .buttons { margin-top: 24px; gap: 15px }
   .illustration { margin-inline: auto; width: min(92%, 450px) }
@@ -338,7 +394,7 @@ h1.long-name { font-size: min(5.64vw, 4.92rem) }
   .intro .buttons { gap: 12px }
   .btn { padding-inline: 13px; font-size: .9rem }
   #summary { font-size: 1rem }
-  #history li { display: flex; flex-direction: column }
+  #history ol > li { display: flex; flex-direction: column }
   .section-header h2 { font-size: clamp(1.66rem, 8.1vw, 2.05rem) }
   .email-row { gap: 5px }
 }
@@ -395,7 +451,7 @@ h1.long-name { font-size: min(5.64vw, 4.92rem) }
   .grid .arrived:nth-child(3n) { animation-delay: .12s }
   .arrived:focus-within { animation-delay: 0s; animation-duration: 0s }
   nav a[aria-current]::after { animation: draw .22s ease-out }
-  #history details[open] p, nav.open { animation: arrive .22s ease-out }
+  #history details[open] .highlights, nav.open { animation: arrive .22s ease-out }
   dialog[open] { animation: arrive .23s ease-out }
   dialog[open]::backdrop { animation: fade .2s ease-out }
   .project .cover img { transition: transform .42s ease-out }
@@ -426,22 +482,15 @@ h1.long-name { font-size: min(5.64vw, 4.92rem) }
   html { scroll-behavior: auto }
   *, *::before, *::after { transition: none !important }
 }
+@page resume { size: A4; margin: 12mm 14mm }
 @media print {
   html:has(.resume-page[open]), body:has(.resume-page[open]) { overflow: visible; color-scheme: light; background: white; height: auto }
-  body:has(.resume-page[open]) > :not(dialog), .resume-page form, .resume-page button, .resume-page svg { display: none }
-  .resume-page[open] { --soft: black; --ink: black; --accent: #48219d; --line: #bbb; background: white; color: black; position: static; margin: 0; max-height: none; width: 100%; max-width: 100%; border: 0; box-shadow: none; font-size: 11pt; overflow: visible }
-  .resume-page::backdrop { background: white; backdrop-filter: none }
-  .resume-page article { padding: 0 }
-  .resume-page h3 { margin-top: 24px; padding-bottom: 7px; break-after: avoid }
-  .resume-page p { margin-top: 12px; break-inside: avoid }
-  .cv-buttons { display: none }
-  .resume-page[open] { font-size: 10.5pt; line-height: 1.46 }
-  .resume-page h2 { font-size: 23pt }
-  .resume-page h3 { font-size: 13pt; margin-top: 17px; padding-bottom: 5px }
-  .resume-page p { margin-top: 8px }
-  .cv-contacts { gap: 16px }
-  .cv-contacts .socials { display: flex; gap: 16px }
-  .cv-contacts a[href^="http"] { font-size: 0 }
-  .cv-contacts a[href^="http"]::after { content: attr(href); font-size: 9.5pt; font-weight: 500 }
-  .cv-detail { margin-top: 1px }
+  body:has(.resume-page[open]) { page: resume }
+  body:has(.resume-page[open]) > :not(dialog), .resume-page form, .cv-toolbar, .resume-page::backdrop { display: none }
+  .resume-page[open], .cv-sheet {
+    position: static; width: 100%; max-height: none; margin: 0; padding: 0; overflow: visible;
+    border: 0; border-radius: 0; background: white; box-shadow: none;
+  }
+  .cv-sheet h3 { break-after: avoid }
+  .cv-entry, .cv-skill { break-inside: avoid }
 }

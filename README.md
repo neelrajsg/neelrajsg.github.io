@@ -6,8 +6,8 @@ Open **index.html** in a browser to preview the site. No installation, build com
 
 The site presents my engineering work at BMEC Imaging, LG SoftIndia, and ISRO, along with selected public projects. The project images are illustrations with example data. They do not show patient records or internal software screens. Everything in the repository will be public.
 
-1. Open **edit.html** in your browser. Edit the profile, then expand Projects, Technical skills, and Experience & education.
-2. Use **Up** and **Down** to choose which projects appear first. The first three also appear on the built-in résumé.
+1. Open **edit.html** in your browser. Edit the profile, then expand Projects, Technical skills, Experience, and Education. Enter one role highlight per line. Degrees and courses appear under Education on the résumé and below work experience in About.
+2. Use **Up** and **Down** to choose which projects appear first. The first three also appear on the built-in résumé. Add a résumé summary for a project to use different wording there.
 3. Select **Download portfolio.js**. Replace the file beside `index.html` with the downloaded copy. Keep the exact filename `portfolio.js` even if your browser adds a number.
 4. Refresh **index.html** and check your changes. Reopen the editor to read the saved file.
 
@@ -17,7 +17,7 @@ The editor only downloads a file. Visitors cannot change your site through it. Y
 
 - Put project screenshots in `assets/` and enter paths such as `assets/weather-app.webp`. A landscape image around 1200 × 700 pixels works well. Leave the image field blank for a title-only cover.
 - Use full links such as `https://github.com/neelrajsg/YOUR-PROJECT` for projects and social profiles. Empty links stay hidden.
-- The **Resume** button opens a printable résumé built from the profile. **Download PDF** uses a separate public copy at `assets/Neelraj-S-G-Resume.pdf` with no phone number. After editing your profile, use **Print → Save as PDF** with A4 paper, headers and footers off, and replace this file. You can instead clear the downloadable PDF field to leave only the print option. The optional résumé field bypasses the built-in preview and opens a PDF directly.
+- The **Resume** button opens an A4 preview built from the profile. **Download PDF** uses a separate public copy at `assets/Neelraj-S-G-Resume.pdf` with no phone number. After editing résumé content, use **Print → Save as PDF** in the preview with A4 paper, default margins, and headers and footers off. Check the page breaks and replace the public copy. Clear the downloadable PDF field to leave only the print option. The optional résumé field bypasses the built-in preview and opens a PDF directly.
 - The contact button opens the visitor's email app. No messages are sent or stored by the site itself.
 - To change the design, edit the colors at the top of `style.css`. The page structure is in `index.html`, and interactions are in `script.js`. The homepage illustration is `assets/desk.webp`.
 - Use forward slashes in paths. Match uppercase and lowercase filenames exactly. Relative paths work on both a user site and a project site.

@@ -127,7 +127,7 @@
       const part = section(title);
       add(part,"p",hint);
       const list = add(part,"div");
-      const records = data[key];
+      const records = data[key] ??= [];
       function render() {
         list.replaceChildren();
         records.forEach((item,index) => {
@@ -163,14 +163,18 @@
     }
     group("projects","Projects","Project","The first three appear on the homepage and résumé. Put screenshots in assets/ and enter their path, or leave the image blank to use the project title.",[
       ["title","Project name"],["image","Image file or URL","asset"],["category","Organization or project type"],["summary","Short summary","paragraph"],
+      ["resumeSummary","Résumé summary (optional, defaults to short summary)","paragraph"],
       ["details","What you built and how it works","paragraph"],["tools","Technologies, separated by commas","list"],
       ["demo","Live demo URL","url"],["repo","Source code URL","url"]
     ]);
     group("skills","Technical skills","Group","Add a group for each area of expertise. New skills without a bundled logo get a two-letter badge.",[
       ["title","Group name"],["items","Skills, separated by commas","list"]
     ]);
-    group("experience","Experience & education","Entry","Start with your most recent work or qualification. Remove all entries to hide the timeline.",[
-      ["title","Role or qualification"],["place","Company or school"],["dates","Dates"],["details","Role highlights (optional)","paragraph"]
+    group("experience","Experience","Role","Start with your most recent role. Put each highlight on a new line for separate résumé bullets.",[
+      ["title","Role"],["place","Company"],["dates","Dates"],["details","Role highlights (optional)","paragraph"]
+    ]);
+    group("education","Education","Qualification","List your degree first, followed by any relevant training. These also appear in the About timeline.",[
+      ["title","Degree or course"],["place","School or provider"],["dates","Year or dates"]
     ]);
     window.addEventListener("beforeunload",event=>{
       if (changed) {

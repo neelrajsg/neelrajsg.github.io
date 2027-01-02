@@ -108,7 +108,7 @@
   }
 
   function showDialog(content, className) {
-    content.querySelectorAll(".description, .cv-intro, .cv-detail").forEach(highlightMetrics);
+    content.querySelectorAll(".description, .cv-summary").forEach(highlightMetrics);
     dialog.className = className;
     $("#dialog-body").replaceChildren(content);
     dialog.showModal();
@@ -195,20 +195,32 @@
     $("#specialties").append(tags(profile.specialties));
   } else $("#specialties").hidden = true;
 
-  profile.experience.forEach((job, index) => {
+  function roleHighlights(details) {
+    const list = element("ul", "", "highlights");
+    for (const line of details.split("\n")) {
+      if (!line.trim()) continue;
+      const bullet = element("li", line.trim());
+      highlightMetrics(bullet);
+      list.append(bullet);
+    }
+    return list;
+  }
+
+  const timeline = [...profile.experience, ...(profile.education ?? [])];
+  timeline.forEach((job, index) => {
     const row = element("li");
     row.append(element("strong", job.title), element("span", job.place), element("small", job.dates));
     if (job.details) {
       const details = element("details");
       details.open = index === 0;
-      details.append(element("summary","Role highlights"), element("p",job.details));
+      details.append(element("summary", "Role highlights"), roleHighlights(job.details));
       row.append(details);
     }
     $("#history ol").append(row);
   });
-  all("#summary, #bio p, .card-body p, #history details p").forEach(highlightMetrics);
-  $("#history").hidden = !profile.experience.length;
-  $("#about").hidden = !profile.about.length && !profile.experience.length && !$("#about .socials:not([hidden])");
+  all("#summary, #bio p, .card-body p").forEach(highlightMetrics);
+  $("#history").hidden = !timeline.length;
+  $("#about").hidden = !profile.about.length && !timeline.length && !$("#about .socials:not([hidden])");
   $("#skills").hidden = !profile.skills.length;
   $("#projects").hidden = !profile.projects.length;
   if ($("#projects").hidden) $(".buttons a").hidden = true;
@@ -264,71 +276,111 @@
   configureMotion();
   motion.addEventListener("change", configureMotion);
 
-  // The built-in resume is generated from the same data as the site.
-  function openResume(event) {
-    event.preventDefault();
-    const page = element("article");
+  // Keep the viewer controls separate from the printable document.
+  function resumeToolbar() {
+    const controls = element("div", "", "cv-toolbar");
+    const label = element("strong", "Resume");
+    label.prepend(icon("file"));
+    controls.append(label);
+    if (profile.resumePDF) {
+      const download = element("a", "Download PDF", "btn primary");
+      download.prepend(icon("download"));
+      download.href = profile.resumePDF;
+      download.download = "";
+      controls.append(download);
+    }
+    const print = element("button", "", "btn secondary");
+    print.title = profile.resumePDF ? "Print" : "Print / Save as PDF";
+    print.setAttribute("aria-label", print.title);
+    print.append(icon("print"), element("span", print.title));
+    print.onclick = () => window.print();
+    controls.append(print);
+    return controls;
+  }
+
+  function resumeHeader() {
+    const header = element("header");
+    const identity = element("div");
     const name = element("h2", profile.name);
     name.id = "dialog-title";
-    page.append(name, element("strong", [profile.role, profile.location].filter(Boolean).join(" · ")));
-    if (profile.status) page.append(element("div", profile.status));
+    identity.append(name, element("p", profile.role, "cv-role"));
+    if (profile.location) identity.append(element("p", profile.location));
     const contacts = element("div", "", "cv-contacts");
     if (profile.email) {
       const email = element("a", profile.email);
       email.href = "mailto:" + profile.email;
       contacts.append(email);
     }
-    const socials = $(".socials").cloneNode(true);
-    if (socials.childElementCount) contacts.append(socials);
-    page.append(contacts);
-    const controls = element("div","","cv-buttons");
-    if (profile.resumePDF) {
-      const download = element("a","Download PDF","btn primary");
-      download.href = profile.resumePDF;
-      download.download = "";
-      controls.append(download);
+    for (const url of [profile.github, profile.linkedin]) {
+      if (!url) continue;
+      const address = url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+      const anchor = element("a", address);
+      anchor.href = url;
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+      contacts.append(anchor);
     }
-    const print = element("button", profile.resumePDF ? "Print" : "Print / Save as PDF", "btn secondary");
-    print.onclick = () => window.print();
-    controls.append(print);
-    page.append(controls);
-    if (profile.intro) page.append(element("p", profile.intro, "cv-intro"));
-    if (profile.skills.length) page.append(element("h3", "Technical skills"));
-    profile.skills.forEach(group => {
-      const line = element("p", group.items.join(", "));
-      line.prepend(element("b", group.title + " · "));
-      page.append(line);
-    });
-    if (profile.specialties?.length) {
-      const line = element("p", profile.specialties.join(", "));
-      line.prepend(element("b", "Additional skills · "));
-      page.append(line);
+    header.append(identity, contacts);
+    return header;
+  }
+
+  function resumeSection(title, entries, render) {
+    const section = element("section");
+    section.append(element("h3", title));
+    entries.forEach(entry => section.append(render(entry)));
+    return section;
+  }
+
+  function resumeEntry(entry) {
+    const row = element("div", "", "cv-entry");
+    const heading = element("div", "", "cv-heading");
+    const title = element("h4", entry.title);
+    if (entry.place) title.append(element("span", entry.place));
+    heading.append(title);
+    if (entry.dates) heading.append(element("span", entry.dates, "cv-date"));
+    row.append(heading);
+    if (entry.details) row.append(roleHighlights(entry.details));
+    return row;
+  }
+
+  function resumeProject(project) {
+    const row = element("div", "", "cv-entry");
+    const title = element("h4");
+    const url = project.demo || project.repo;
+    title.append(url ? link(project.title, url, "cv-project") : project.title);
+    if (project.tools.length) title.append(element("span", project.tools.join(", ")));
+    row.append(title, element("p", project.resumeSummary || project.summary, "cv-summary"));
+    return row;
+  }
+
+  function openResume(event) {
+    event.preventDefault();
+    const viewer = element("div");
+    const page = element("article", "", "cv-sheet");
+    page.append(resumeHeader());
+    if (profile.experience.length) page.append(resumeSection("Experience", profile.experience, resumeEntry));
+    if (profile.education?.length) page.append(resumeSection("Education", profile.education, resumeEntry));
+    const skills = [...profile.skills];
+    if (profile.specialties?.length) skills.push({title: "Additional skills", items: profile.specialties});
+    if (skills.length) page.append(resumeSection("Technical skills", skills, group => {
+      const row = element("div", "", "cv-skill");
+      row.append(element("b", group.title), element("span", group.items.join(", ")));
+      return row;
+    }));
+    if (profile.projects.length) {
+      page.append(resumeSection("Selected projects", profile.projects.slice(0, 3), resumeProject));
     }
-    if (profile.experience.length) page.append(element("h3", "Experience, education & certification"));
-    profile.experience.forEach(job => {
-      const line = element("p", " — " + job.place + " · " + job.dates);
-      line.prepend(element("b", job.title));
-      if (job.details) line.append(element("span", job.details, "cv-detail"));
-      page.append(line);
-    });
-    if (profile.projects.length) page.append(element("h3", "Selected projects"));
-    profile.projects.slice(0,3).forEach(project => {
-      const line = element("p");
-      const heading = project.demo || project.repo
-        ? link(project.title, project.demo || project.repo, "cv-project")
-        : element("b", project.title);
-      line.append(heading);
-      if (project.tools.length) line.append(" · " + project.tools.join(", "));
-      line.append(element("span", project.summary, "cv-detail"));
-      page.append(line);
-    });
-    showDialog(page, "resume-page");
+    viewer.append(resumeToolbar(), page);
+    showDialog(viewer, "resume-page");
   }
   if (profile.resume) {
     $("#resume").href = profile.resume;
     $("#resume").target = "_blank";
     $("#resume").rel = "noopener noreferrer";
-  } else $("#resume").addEventListener("click", openResume);
+  } else {
+    $("#resume").setAttribute("aria-haspopup", "dialog");
+    $("#resume").addEventListener("click", openResume);
+  }
 
   dialog.addEventListener("click", event => {
     if (event.target !== dialog) return;
